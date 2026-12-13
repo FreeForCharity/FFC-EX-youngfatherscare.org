@@ -156,7 +156,7 @@ export const siteConfig: SiteConfig = {
   name: 'Free For Charity',
   tagline: 'Reduce Costs, Increase Impact',
   mission:
-    'Free For Charity connects students, professionals, and businesses with nonprofits to reduce costs and increase revenues.',
+    'Our mission is to provide support and guidance to current and prospective young fathers in the Bay Area, particularly those who lack positive father figures. We are committed to assisting young men as they navigate the challenges of fatherhood through a comprehensive range of services',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
@@ -178,14 +178,8 @@ export const siteConfig: SiteConfig = {
   ],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [
-    { label: 'Facebook', href: 'https://www.facebook.com/freeforcharity' },
-    { label: 'X (Twitter)', href: 'https://x.com/freeforcharity1' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/freeforcharity/' },
-    // Repo name uses underscores — the hyphenated variant 404s.
-    { label: 'GitHub', href: 'https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template' },
-  ],
-  ein: '46-2471893',
+  social: [{ label: '', href: '' }],
+  ein: '99-4012538',
   phone: { display: '(520) 222-8104', tel: '5202228104' },
   addresses: [
     {
