@@ -153,53 +153,51 @@ export type SiteConfig = {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'Free For Charity',
-  tagline: 'Reduce Costs, Increase Impact',
+  name: 'Young Fathers Care',
+  tagline: 'Support for young fathers in the Bay Area',
+  // The charity's own words, from its application for this website.
   mission:
-    'Our mission is to provide support and guidance to current and prospective young fathers in the Bay Area, particularly those who lack positive father figures. We are committed to assisting young men as they navigate the challenges of fatherhood through a comprehensive range of services',
+    'Our mission is to provide support and guidance to current and prospective young fathers in the Bay Area, particularly those who lack positive father figures. We are committed to assisting young men as they navigate the challenges of fatherhood through a comprehensive range of services.',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
   description:
-    'Free For Charity connects students, professionals, and businesses with nonprofits to reduce costs and increase revenues—putting more resources back into their missions.',
+    'Young Fathers Care is a San Francisco nonprofit that provides support and guidance to current and prospective young fathers in the Bay Area, particularly those who lack positive father figures.',
   shortDescription:
-    'Connecting students, professionals, and businesses with nonprofits to reduce costs and increase revenues.',
-  url: 'https://ffcworkingsite1.org',
-  twitterHandle: '@freeforcharity',
+    'Support and guidance for current and prospective young fathers in the Bay Area.',
+  // No public/CNAME yet, so the site is served from the GitHub Pages address.
+  url: 'https://freeforcharity.github.io',
+  twitterHandle: '',
+  // Interim: see contactIsCareOfSupporter below. Replace this with the
+  // charity's own public address as soon as it chooses one.
   contactEmail: 'clarkemoyer@freeforcharity.org',
   keywords: [
-    'nonprofit',
-    'charity',
-    'volunteer',
-    'donate',
-    'free hosting',
-    'domains',
-    'Microsoft 365',
+    'young fathers',
+    'fatherhood',
+    'fathers-to-be',
+    'Bay Area nonprofit',
+    'San Francisco',
+    'family services',
   ],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [{ label: '', href: '' }],
+  social: [],
   ein: '99-4012538',
-  phone: { display: '(520) 222-8104', tel: '5202228104' },
+  // The charity has not published a phone number.
+  phone: { display: '', tel: '' },
   addresses: [
     {
-      label: 'Main Address',
-      lines: ['4030 Wake Forrest Road', 'Suite 349 Raleigh North', 'Carolina 27609'],
+      label: 'Mailing Address',
+      // As filed with the California Secretary of State.
+      lines: ['548 Market St #227599', 'San Francisco, CA 94104'],
       mapUrl:
-        'https://www.google.com/maps/search/?api=1&query=4030+Wake+Forrest+Road+Suite+349+Raleigh+NC+27609',
-    },
-    {
-      label: 'PA Office Address',
-      lines: ['301 Science Park Road Suite', '119 State College PA 16803'],
-      mapUrl:
-        'https://www.google.com/maps/place/Free+For+Charity/@40.7768455,-77.8963305,17z/data=!3m1!4b1!4m6!3m5!1s0x89cea944b44a2e01:0x6fc2d6bf09e00a0f!8m2!3d40.7768415!4d-77.8937556!16s%2Fg%2F11vzvbl2d7?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D',
+        'https://www.google.com/maps/search/?api=1&query=548+Market+St+San+Francisco+CA+94104',
     },
   ],
   taxStatusLabel: 'a US 501c3 Non Profit',
   guidestar: {
-    profileUrl: 'https://www.guidestar.org/profile/46-2471893',
-    directProfileUrl:
-      'https://www.guidestar.org/profile/shared/bbbe173a-87b9-4af9-a8a2-cae255a95742',
+    profileUrl: 'https://app.candid.org/profile/15746299/',
+    directProfileUrl: 'https://app.candid.org/profile/15746299/',
   },
   supportedBy: {
     name: 'Free For Charity',
@@ -358,5 +356,20 @@ export function volunteerHref(): string {
   return linkOrEmail(siteConfig.volunteerUrl, `Volunteering with ${siteConfig.name}`)
 }
 
-/** The charity these policies speak for. `siteConfig` still holds Free For Charity's own details. */
+/** The registered legal name, which the policies speak for. `siteConfig.name` is the short name. */
 export const charityName = 'Young Fathers Care Inc'
+
+/**
+ * True only when the charity really holds a Candid (GuideStar) Platinum Seal.
+ * The footer shows the seal image as an endorsement, so it stays off until the
+ * charity earns one.
+ */
+export const holdsPlatinumSeal: boolean = false
+
+/**
+ * True while the charity has no public email address and the supporting
+ * organization receives its messages. The pages say so next to the address.
+ * scripts/check-drift.mjs accepts the supporter's address in `contactEmail`
+ * only while this is true, so set it to false together with the real address.
+ */
+export const contactIsCareOfSupporter: boolean = true

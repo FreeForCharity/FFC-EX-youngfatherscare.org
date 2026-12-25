@@ -5,12 +5,6 @@
 // member's card links to it. There are no photos: cards render an initials
 // monogram, so a forking charity never has to source or host portrait images.
 
-import clarkeMoyer from './team/clarke-moyer.json'
-import chrisRae from './team/chris-rae.json'
-import tylerCarlotto from './team/tyler-carlotto.json'
-import brennanDarling from './team/brennan-darling.json'
-import rebeccaCook from './team/rebecca-cook.json'
-
 export type TeamMember = {
   /** Full name; the first + last initials seed the avatar monogram. */
   name: string
@@ -24,10 +18,6 @@ export type TeamMember = {
   linkedinUrl?: string
 }
 
-export const team: TeamMember[] = [
-  clarkeMoyer,
-  chrisRae,
-  tylerCarlotto,
-  brennanDarling,
-  rebeccaCook,
-]
+// Empty until Young Fathers Care sends the names and roles it wants shown. The
+// home page leaves the Team section out while this list is empty.
+export const team: TeamMember[] = []

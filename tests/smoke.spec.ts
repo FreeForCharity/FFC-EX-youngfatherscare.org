@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { holdsPlatinumSeal } from '../src/lib/site.config'
 import { testConfig } from './test.config'
 
 /**
@@ -80,7 +81,9 @@ test.describe('Post-deploy smoke tests', () => {
     await expect(footer).toBeVisible()
 
     // Three column headings
-    await expect(footer.getByRole('heading', { name: 'Endorsements' })).toBeVisible()
+    await expect(
+      footer.getByRole('heading', { name: holdsPlatinumSeal ? 'Endorsements' : 'Transparency' })
+    ).toBeVisible()
     await expect(footer.getByRole('heading', { name: 'Quick Links' })).toBeVisible()
     await expect(footer.getByRole('heading', { name: 'Contact Us' })).toBeVisible()
 

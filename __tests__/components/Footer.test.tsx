@@ -4,7 +4,7 @@ import { axe, toHaveNoViolations } from 'jest-axe'
 import Footer from '../../src/components/footer'
 import RootPage from '../../src/app/page'
 import { routes } from '../../src/app/sitemap'
-import { siteConfig } from '../../src/lib/site.config'
+import { holdsPlatinumSeal, siteConfig } from '../../src/lib/site.config'
 
 // Extend Jest matchers
 expect.extend(toHaveNoViolations)
@@ -22,7 +22,9 @@ describe('Footer component', () => {
 
   it('should display Endorsements section', () => {
     render(<Footer />)
-    expect(screen.getByText('Endorsements')).toBeInTheDocument()
+    expect(
+      screen.getByText(holdsPlatinumSeal ? 'Endorsements' : 'Transparency')
+    ).toBeInTheDocument()
   })
 
   it('should display Quick Links section', () => {
@@ -49,11 +51,7 @@ describe('Footer component', () => {
 
   it('should have GuideStar profile link', () => {
     render(<Footer />)
-    expect(screen.getByLabelText(`View ${siteConfig.name} GuideStar Profile`)).toHaveAttribute(
-      'href',
-      siteConfig.guidestar.profileUrl
-    )
-    expect(screen.getByText('Direct GuideStar Profile Link').closest('a')).toHaveAttribute(
+    expect(screen.getByText('Candid (GuideStar) Profile').closest('a')).toHaveAttribute(
       'href',
       siteConfig.guidestar.directProfileUrl
     )
@@ -333,9 +331,14 @@ describe('Footer component', () => {
     expect(hubLink).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
-  it('should have GuideStar image with alt text', () => {
+  it('shows the Platinum Seal only when the charity holds it', () => {
     render(<Footer />)
-    expect(screen.getByAltText('GuideStar Platinum Seal of Transparency')).toBeInTheDocument()
+    const seal = screen.queryByAltText('GuideStar Platinum Seal of Transparency')
+    if (holdsPlatinumSeal) {
+      expect(seal).toBeInTheDocument()
+    } else {
+      expect(seal).not.toBeInTheDocument()
+    }
   })
 
   it('should have Google Maps links for addresses', () => {
