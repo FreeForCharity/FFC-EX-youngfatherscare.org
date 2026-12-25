@@ -32,7 +32,7 @@ const facts = [
 ]
 
 const HomePage = () => (
-  <div className="lato-font pt-[80px] text-[#1d2b38]">
+  <div className="lato-font text-[#1d2b38]">
     <section id="hero" className="bg-[#16324a] text-white">
       <div className="mx-auto grid max-w-[1080px] items-center gap-10 px-6 py-16 md:grid-cols-[3fr_2fr] md:py-24">
         <div>
@@ -71,7 +71,7 @@ const HomePage = () => (
       </div>
     </section>
 
-    <section id="mission" className="scroll-mt-[80px] px-6 py-16 md:py-20">
+    <section id="mission" className="px-6 py-16 md:py-20">
       <div className="mx-auto max-w-[820px]">
         <h2 className="mb-6 text-[32px] font-bold md:text-[38px]">Our mission</h2>
         <p className="border-l-4 border-[#f5c045] pl-6 text-[20px] leading-[1.7] md:text-[22px]">
@@ -80,7 +80,7 @@ const HomePage = () => (
       </div>
     </section>
 
-    <section id="who-we-support" className="scroll-mt-[80px] bg-[#f3f6f8] px-6 py-16 md:py-20">
+    <section id="who-we-support" className="bg-[#f3f6f8] px-6 py-16 md:py-20">
       <div className="mx-auto max-w-[1080px]">
         <h2 className="mb-10 text-[32px] font-bold md:text-[38px]">Who we support</h2>
         <ul className="grid gap-6 md:grid-cols-3">
@@ -99,7 +99,7 @@ const HomePage = () => (
 
     <TheFreeForCharityTeam />
 
-    <section id="about" className="scroll-mt-[80px] px-6 py-16 md:py-20">
+    <section id="about" className="px-6 py-16 md:py-20">
       <div className="mx-auto max-w-[820px]">
         <h2 className="mb-8 text-[32px] font-bold md:text-[38px]">About the organization</h2>
         <dl className="divide-y divide-[#d5dde3] border-y border-[#d5dde3]">
@@ -123,10 +123,7 @@ const HomePage = () => (
       </div>
     </section>
 
-    <section
-      id="get-involved"
-      className="scroll-mt-[80px] bg-[#16324a] px-6 py-16 text-white md:py-20"
-    >
+    <section id="get-involved" className="bg-[#16324a] px-6 py-16 text-white md:py-20">
       <div className="mx-auto max-w-[820px] text-center">
         <h2 className="mb-5 text-[32px] font-bold md:text-[38px]">Get in touch</h2>
         <p className="text-[19px] leading-[1.6] text-[#dce6ee]">
