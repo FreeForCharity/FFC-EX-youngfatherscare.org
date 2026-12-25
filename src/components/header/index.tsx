@@ -25,7 +25,10 @@ const Header: React.FC = () => {
   const menuItems: MenuItem[] = useMemo(
     () => [
       { label: 'Home', path: '/#hero' },
-      { label: 'Team', path: '/#team' },
+      { label: 'Our Mission', path: '/#mission' },
+      { label: 'Who We Support', path: '/#who-we-support' },
+      { label: 'About', path: '/#about' },
+      { label: 'Get Involved', path: '/#get-involved' },
     ],
     []
   )

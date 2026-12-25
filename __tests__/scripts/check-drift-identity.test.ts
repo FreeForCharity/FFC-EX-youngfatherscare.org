@@ -231,4 +231,31 @@ describe('check-drift FFC identity scan', () => {
     expect(findings).toHaveLength(1)
     expect(findings[0]).toContain("St. Mary's Shelter")
   })
+
+  describe('a contact address in care of the supporter', () => {
+    const CONTACT = "contactEmail: 'someone@freeforcharity.org',"
+    const DECLARED = 'export const contactIsCareOfSupporter: boolean = true\n'
+
+    it('is still an error when the site does not declare it', () => {
+      const dir = fixture(configSource(REBRANDED, [CONTACT]))
+      try {
+        expect(identityFindings(dir).join('\n')).toContain('email address')
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    })
+
+    it('is accepted when declared, on the contactEmail line only', () => {
+      const dir = fixture(configSource(REBRANDED, [CONTACT]) + DECLARED, {
+        'src/app/page.tsx': "export const other = 'someone@freeforcharity.org'\n",
+      })
+      try {
+        const found = identityFindings(dir)
+        expect(found.join('\n')).not.toContain('site.config.ts')
+        expect(found.join('\n')).toContain('src/app/page.tsx')
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    })
+  })
 })

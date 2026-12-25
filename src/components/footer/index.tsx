@@ -10,7 +10,13 @@ import { FaXTwitter } from 'react-icons/fa6'
 import type { IconType } from 'react-icons'
 import type { LucideIcon } from 'lucide-react'
 import { assetPath } from '@/lib/assetPath'
-import { donateHref, mailtoHref, siteConfig, volunteerHref } from '@/lib/site.config'
+import {
+  donateHref,
+  holdsPlatinumSeal,
+  mailtoHref,
+  siteConfig,
+  volunteerHref,
+} from '@/lib/site.config'
 
 // Maps a social link's label (as defined in siteConfig.social) to an icon.
 // Unknown labels fall back to a generic link icon (Link2) so a charity
@@ -44,18 +50,22 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 py-12 px-4 md:px-6 lg:px-8">
         {/* Column 1: Endorsements */}
         <div className="space-y-6 px-4 sm:px-0">
-          <h3 className="text-[28px] text-white">Endorsements</h3>
+          <h3 className="text-[28px] text-white">
+            {holdsPlatinumSeal ? 'Endorsements' : 'Transparency'}
+          </h3>
 
           <div className="space-y-4">
-            <a
-              href={siteConfig.guidestar.profileUrl}
-              aria-label={`View ${siteConfig.name} GuideStar Profile`}
-            >
-              <img
-                src={assetPath('/Svgs/footerImage.svg')}
-                alt="GuideStar Platinum Seal of Transparency"
-              />
-            </a>
+            {holdsPlatinumSeal && (
+              <a
+                href={siteConfig.guidestar.profileUrl}
+                aria-label={`View ${siteConfig.name} GuideStar Profile`}
+              >
+                <img
+                  src={assetPath('/Svgs/footerImage.svg')}
+                  alt="GuideStar Platinum Seal of Transparency"
+                />
+              </a>
+            )}
             <Link
               href={siteConfig.guidestar.directProfileUrl}
               className="group relative my-4 flex w-full max-w-[230px] items-center justify-between
@@ -63,7 +73,7 @@ const Footer: React.FC = () => {
                 transition-all duration-300 hover:border-transparent aria-font"
             >
               <span className="text-[17px] font-medium leading-tight sm:text-[18px] md:text-[20px] transition-transform duration-300 group-hover:-translate-x-1">
-                Direct GuideStar Profile Link
+                Candid (GuideStar) Profile
               </span>
 
               <ArrowRight
@@ -104,7 +114,9 @@ const Footer: React.FC = () => {
               // the ids the home page really renders, so a dead link added here
               // fails the suite instead of shipping.
               { name: 'Home', href: '/' },
-              { name: 'Team', href: '/#team' },
+              { name: 'Our Mission', href: '/#mission' },
+              { name: 'Who We Support', href: '/#who-we-support' },
+              { name: 'Get Involved', href: '/#get-involved' },
               // Giving and volunteering pathways. Each is a single link, not a
               // page section: the configured URL, or an email to the charity
               // when none is set (see donateHref / volunteerHref).
