@@ -37,7 +37,7 @@ const warnings = []
 const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const APP_RESERVED = new Set(['api', '_components', '_lib'])
 const PLACEHOLDER_HOST = 'ffcworkingsite1.org'
-const GITHUB_PAGES_PROJECT_PATH = '/FFC-IN-Footer_Only_Template'
+const GITHUB_PAGES_PROJECT_PATH = '/FFC-EX-youngfatherscare.org'
 const SECURITY_TXT_RFC3339 =
   /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(Z|[+-]\d{2}:\d{2})$/
 
@@ -682,6 +682,13 @@ const FFC_OWN_DOCUMENTS = new Set(['src/app/free-for-charity-donation-policy/pag
  */
 function brandIdentityFindings(files, name) {
   if (!name || name === TEMPLATE_ORG_NAME) return []
+  // A charity with no public email address may declare that its supporter
+  // receives its messages. That excuses the contactEmail line and nothing else.
+  const careOf = files.some(
+    ({ path, body }) =>
+      path.split(sep).join('/') === 'src/lib/site.config.ts' &&
+      /^export const contactIsCareOfSupporter(?:: boolean)? = true$/m.test(body)
+  )
   const findings = []
   for (const { path, body } of files) {
     const rel = path.split(sep).join('/').split('\\').join('/')
@@ -690,6 +697,9 @@ function brandIdentityFindings(files, name) {
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i]
       if (isAllowedIdentityLine(rel, line)) continue
+      if (careOf && rel === 'src/lib/site.config.ts' && /^\s*contactEmail: '[^']+',$/.test(line)) {
+        continue
+      }
       for (const p of FFC_IDENTITY_PATTERNS) {
         if (p.re.test(line)) findings.push({ path: rel, line: i + 1, label: p.label })
       }

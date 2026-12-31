@@ -63,7 +63,7 @@ describe('Header component', () => {
 
   it('should display all expected navigation items', () => {
     render(<Header />)
-    const navItems = ['Home', 'Team']
+    const navItems = ['Home', 'Our Mission', 'Who We Support', 'About', 'Get Involved']
     for (const item of navItems) {
       expect(screen.getAllByText(item).length).toBeGreaterThanOrEqual(1)
     }
@@ -109,7 +109,7 @@ describe('Header component', () => {
 
   it('should have the logo link to homepage', () => {
     render(<Header />)
-    const logo = screen.getByAltText('Free For Charity')
+    const logo = screen.getByAltText(siteConfig.name)
     const logoLink = logo.closest('a')
     expect(logoLink).toHaveAttribute('href', '/')
   })
@@ -148,26 +148,26 @@ describe('Header component', () => {
   })
 
   it('should highlight active section based on scroll spy', () => {
-    // Create a mock team section element
-    const teamSection = document.createElement('div')
-    teamSection.id = 'team'
-    Object.defineProperty(teamSection, 'offsetTop', { value: 200, configurable: true })
-    Object.defineProperty(teamSection, 'offsetHeight', { value: 500, configurable: true })
-    document.body.appendChild(teamSection)
+    // Create a mock mission section element
+    const missionSection = document.createElement('div')
+    missionSection.id = 'mission'
+    Object.defineProperty(missionSection, 'offsetTop', { value: 200, configurable: true })
+    Object.defineProperty(missionSection, 'offsetHeight', { value: 500, configurable: true })
+    document.body.appendChild(missionSection)
 
     render(<Header />)
 
-    // Scroll into the team section
+    // Scroll into the mission section
     Object.defineProperty(window, 'scrollY', { value: 250, writable: true })
     fireEvent.scroll(window)
 
-    // The Team link should be styled as active (text-blue-600)
-    const teamLinks = screen.getAllByText('Team')
-    const activeTeamLink = teamLinks.find((link) => link.className.includes('text-blue-600'))
-    expect(activeTeamLink).toBeDefined()
+    // The Our Mission link should be styled as active (text-blue-600)
+    const missionLinks = screen.getAllByText('Our Mission')
+    const activeMissionLink = missionLinks.find((link) => link.className.includes('text-blue-600'))
+    expect(activeMissionLink).toBeDefined()
 
     // Clean up
-    document.body.removeChild(teamSection)
+    document.body.removeChild(missionSection)
   })
 
   it('should set Home as active when scrolled to top', () => {

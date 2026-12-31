@@ -5,6 +5,14 @@ import { render, screen } from '@testing-library/react'
 import TheFreeForCharityTeam from '../../src/components/home-page/TheFreeForCharityTeam'
 import { team } from '../../src/data/team'
 
+// The site's own list may still be empty, so these cases use sample members.
+jest.mock('@/data/team', () => ({
+  team: [
+    { name: 'Sample Member', role: 'Board Chair' },
+    { name: 'Another Member', role: 'Treasurer' },
+  ],
+}))
+
 describe('TheFreeForCharityTeam component', () => {
   it('should render without crashing', () => {
     render(<TheFreeForCharityTeam />)

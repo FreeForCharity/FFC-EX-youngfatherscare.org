@@ -1,4 +1,4 @@
-# RFC 9116 security.txt for Free For Charity footer-only template sites.
+# RFC 9116 security.txt for the Young Fathers Care website.
 # Keep Contact, Policy, Acknowledgments, and Canonical URLs aligned with
 # src/lib/site.config.ts before deploying a child site.
 #
@@ -16,7 +16,7 @@
 Contact: mailto:clarkemoyer@freeforcharity.org
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://ffcworkingsite1.org/FFC-IN-Footer_Only_Template/.well-known/security.txt
-Canonical: https://ffcworkingsite1.org/FFC-IN-Footer_Only_Template/security.txt
-Policy: https://ffcworkingsite1.org/FFC-IN-Footer_Only_Template/vulnerability-disclosure-policy
-Acknowledgments: https://ffcworkingsite1.org/FFC-IN-Footer_Only_Template/security-acknowledgements
+Canonical: https://freeforcharity.github.io/FFC-EX-youngfatherscare.org/.well-known/security.txt
+Canonical: https://freeforcharity.github.io/FFC-EX-youngfatherscare.org/security.txt
+Policy: https://freeforcharity.github.io/FFC-EX-youngfatherscare.org/vulnerability-disclosure-policy
+Acknowledgments: https://freeforcharity.github.io/FFC-EX-youngfatherscare.org/security-acknowledgements
